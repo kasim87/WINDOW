@@ -3,25 +3,20 @@ export const tabs = (
   tabSelector: string,
   contentSelector: string,
   activeClass: string,
+  display = "block",
 ) => {
   const header = document.querySelector(headerSelector) as HTMLElement,
-    tabs = document.querySelectorAll(tabSelector) as NodeListOf<HTMLElement>,
-    contents = document.querySelectorAll(
-      contentSelector,
-    ) as NodeListOf<HTMLElement>;
+    tabs = document.querySelectorAll(tabSelector),
+    contents = document.querySelectorAll<HTMLElement>(contentSelector);
 
   function hideTabContent() {
-    contents.forEach((item) => {
-      item.style.display = "none";
-    });
+    contents.forEach((item) => (item.style.display = "none"));
 
-    tabs.forEach((item) => {
-      item.classList.remove(activeClass);
-    });
+    tabs.forEach((item) => item.classList.remove(activeClass));
   }
 
   function showTabContent(i = 0) {
-    contents[i].style.display = "block";
+    contents[i].style.display = display;
     tabs[i].classList.add(activeClass);
   }
 
