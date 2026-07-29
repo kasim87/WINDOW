@@ -1,15 +1,10 @@
-export const forms = () => {
-  const forms = document.querySelectorAll("form"),
-    inputs = document.querySelectorAll("input"),
-    phoneInputs = document.querySelectorAll<HTMLInputElement>(
-      '[name="user_phone"]',
-    );
+import { checkNumInputs } from "./checkNumInputs";
 
-  phoneInputs.forEach((input) => {
-    input.addEventListener("input", () => {
-      input.value = input.value.replace(/\D/, "");
-    });
-  });
+export const forms = (state: any) => {
+  const forms = document.querySelectorAll("form"),
+    inputs = document.querySelectorAll("input");
+
+  checkNumInputs('[name="user_phone"]');
 
   const message = {
     loading: "loading...",
@@ -41,6 +36,11 @@ export const forms = () => {
       form.append(statusMessage);
 
       const formData = new FormData(form);
+      if (form.getAttribute("data-calc") === "end") {
+        for (let key in state) {
+          formData.append(key, state[key]);
+        }
+      }
 
       postData("assets/server.php", formData)
         .then(() => (statusMessage.textContent = message.succes))
