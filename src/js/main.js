@@ -6,9 +6,11 @@ import { modals } from "./modules/modals";
 import { tabs } from "./modules/tabs";
 import { forms } from "./modules/forms";
 import { changeModalState } from "../js/modules/changeModalState";
+import { timer } from "./modules/timer";
 
 window.addEventListener("DOMContentLoaded", () => {
   let modalState = {};
+  let deadline = "2026-08-23";
 
   changeModalState(modalState);
 
@@ -29,4 +31,6 @@ window.addEventListener("DOMContentLoaded", () => {
     "inline-block",
   );
   forms(modalState);
+
+  timer(".container1", deadline);
 });
