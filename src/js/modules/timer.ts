@@ -16,11 +16,11 @@ export const timer = (id: string, deadline: string) => {
   };
 
   const setClock = (selector: string, endtime: string) => {
-    const timer = document.querySelector(selector),
-      days = timer.querySelector("#days"),
-      seconds = timer.querySelector("#seconds"),
-      minutes = timer.querySelector("#minutes"),
-      hours = timer.querySelector("#hours"),
+    const timer = document.querySelector(selector) as HTMLElement,
+      days = timer.querySelector("#days") as HTMLElement,
+      seconds = timer.querySelector("#seconds") as HTMLElement,
+      minutes = timer.querySelector("#minutes") as HTMLElement,
+      hours = timer.querySelector("#hours") as HTMLElement,
       timeInterval = setInterval(updateClock, 1000);
 
     updateClock();
@@ -28,10 +28,12 @@ export const timer = (id: string, deadline: string) => {
     function updateClock() {
       const t = getTimeRamaining(endtime);
 
-      days.textContent = t.days < 10 ? `0${t.days}` : t.days;
-      seconds.textContent = t.seconds < 10 ? `0${t.seconds}` : t.seconds;
-      minutes.textContent = t.minutes < 10 ? `0${t.minutes}` : t.minutes;
-      hours.textContent = t.hours < 10 ? `0${t.hours}` : t.hours;
+      days.textContent = t.days < 10 ? `0${t.days}` : t.days.toString();
+      seconds!.textContent =
+        t.seconds < 10 ? `0${t.seconds}` : t.seconds.toString();
+      minutes!.textContent =
+        t.minutes < 10 ? `0${t.minutes}` : t.minutes.toString();
+      hours!.textContent = t.hours < 10 ? `0${t.hours}` : t.hours.toString();
 
       if (t.total <= 0) {
         days.textContent = "00";
