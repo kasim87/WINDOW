@@ -3,7 +3,7 @@ export const images = () => {
     workSection = document.querySelector(".works"),
     bigImage = document.createElement("img");
 
-  imgPopup.classList.add("popup");
+  imgPopup.classList.add("popup_image");
   workSection?.append(imgPopup);
   bigImage.style.width = "500px";
   bigImage.style.height = "400px";

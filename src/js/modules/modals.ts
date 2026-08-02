@@ -8,7 +8,8 @@ export const modals = () => {
     const trigger = document.querySelectorAll(triggerSelector),
       close = document.querySelector(closeSelector) as HTMLElement,
       modal = document.querySelector(modalSelector) as HTMLElement,
-      windows = document.querySelectorAll<HTMLElement>("[data-modal]");
+      windows = document.querySelectorAll<HTMLElement>("[data-modal]"),
+      scroll = calcScroll();
 
     trigger.forEach((item) => {
       item.addEventListener("click", (e) => {
@@ -18,6 +19,7 @@ export const modals = () => {
 
         modal.style.display = "block";
         document.body.style.overflow = "hidden";
+        document.body.style.marginRight = `${scroll}px`;
       });
     });
 
@@ -26,6 +28,7 @@ export const modals = () => {
 
       modal.style.display = "none";
       document.body.style.overflow = "";
+      document.body.style.marginRight = `0px`;
     });
 
     modal.addEventListener("click", (e) => {
@@ -34,6 +37,7 @@ export const modals = () => {
 
         modal.style.display = "none";
         document.body.style.overflow = "";
+        document.body.style.marginRight = `0px`;
       }
     });
   }
@@ -46,6 +50,21 @@ export const modals = () => {
         document.body.style.overflow = "hidden";
       }
     }, time);
+  }
+
+  function calcScroll() {
+    let div = document.createElement("div");
+
+    div.style.width = "50px";
+    div.style.height = "50px";
+    div.style.overflowY = "scroll";
+    div.style.visibility = "hidden";
+
+    document.body.append(div);
+    let scrollWidth = div.offsetWidth - div.clientWidth;
+    div.remove();
+
+    return scrollWidth;
   }
 
   bindModal(
@@ -68,5 +87,5 @@ export const modals = () => {
     ".popup_calc_end_close",
     false,
   );
-  showModalByTime(".popup", 10000);
+  showModalByTime(".popup", 5000);
 };
